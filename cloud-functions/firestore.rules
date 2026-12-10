@@ -20,7 +20,9 @@ service cloud.firestore {
     //   - Reading list of tokens is not allowed.
     match /fcmTokens/{token} {
       allow read: if false;
-      allow write;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
   }
 }
